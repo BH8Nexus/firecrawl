@@ -56,7 +56,7 @@ cacheableLookup.install(https.globalAgent);
 
 // Initialize Express with WebSocket support
 const expressApp = express();
-const ws = expressWs(expressApp);
+const ws = expressWs(expressApp, undefined, { wsOptions: { maxPayload: 1 * 1024 * 1024 } });
 const app = ws.app;
 
 global.isProduction = config.IS_PRODUCTION;
