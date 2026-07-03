@@ -86,6 +86,11 @@ const parseUpload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: 50 * 1024 * 1024, // 50 MB
+    // CVE-2026-5079: cap bracket-notation nesting in multipart field names.
+    // Verified: multer 2.2.0's default leaves nesting unbounded — this limit
+    // is the required half of the mitigation. /parse only uses a flat "file"
+    // field plus simple options, so depth 2 suffices.
+    fieldNestingDepth: 2,
   },
 });
 
